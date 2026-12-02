@@ -1,0 +1,15 @@
+- name: "Alice Martin"
+  role: "Intervenante"
+  affiliation: "Laboratoire LIRIS"
+
+- name: "Karim Benali"
+  role: "Intervenant"
+  affiliation: "Studio PixelLab"
+
+- name: "Claire Durand"
+  role: "Intervenante"
+  affiliation: "Université Lumière Lyon 2"
+
+- name: "Maëlle Bernard"
+  role: "Intervenante"
+  affiliation: "Laboratoire LIRIS"
