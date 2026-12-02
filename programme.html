@@ -1,0 +1,41 @@
+---
+layout: default
+title: Programme
+---
+<section class="page-header"><div class="container"><p class="hero-kicker">CIM Days 2027</p><h1 class="section-title">Programme</h1><p class="lead mb-0">Retrouvez les conférences, ateliers et démonstrations de la journée.</p></div></section>
+<section class="container py-5">
+  {% for session in site.data.sessions %}
+    <article class="session-card{% if session.kind == 'pleniere' %} session-card--pleniere{% endif %}">
+      <div class="d-flex flex-column flex-md-row gap-3">
+
+        <div class="session-time">
+          {{ session.time }}–{{ session.end }}
+        </div>
+
+        <div class="flex-grow-1">
+
+          <div class="d-flex align-items-center flex-wrap gap-2">
+            <h2 class="h5 section-title mb-0">{{ session.title }}</h2>
+            <span class="badge kind-badge kind-badge--{{ session.kind | slugify }}">{{ session.kind | capitalize }}</span>
+          </div>
+
+          <p class="text-secondary small mt-2 mb-0"><strong>Lieu :</strong> {{ session.room }}</p>
+
+          {% for talk in session.talks %}
+            {% assign speaker = site.data.speakers | where: "id", talk.speaker | first %}
+            <div class="border-top pt-2 mt-2 small">
+              <strong>{{ talk.title }}</strong>
+              <span class="text-secondary"> — </span>
+              {% if speaker %}
+                <span>{{ speaker.name }}</span>
+              {% else %}
+                <span class="text-danger">Intervenant à préciser</span>
+              {% endif %}
+            </div>
+          {% endfor %}
+
+        </div>
+      </div>
+    </article>
+  {% endfor %}
+</section>
