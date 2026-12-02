@@ -1,0 +1,64 @@
+---
+layout: default
+title: Accueil
+---
+<section class="hero">
+  <div class="container hero-inner">
+    <p class="hero-kicker">Master CIM · Journée scientifique</p>
+    <h1>{{ site.data.information.name }}</h1>
+    <p class="lead col-lg-8">{{ site.data.information.description }}</p>
+    <p class="mt-4 fw-semibold">{{ site.data.information.date }} <span class="mx-2">·</span> {{ site.data.information.location }}</p>
+    <a class="btn btn-cim btn-lg mt-2" href="{{ '/programme.html' | relative_url }}">Découvrir le programme</a>
+  </div>
+</section>
+<section class="container py-5">
+  <div class="row g-4">
+    <div class="col-md-4"><div class="info-card">
+      <h2 class="h5 section-title">Une journée de partage</h2>
+      <p>Rencontrer des chercheurs et professionnels, découvrir des travaux et échanger autour des images et des médias numériques.</p>
+    </div></div>
+    <div class="col-md-4"><div class="info-card">
+      <h2 class="h5 section-title">Un programme varié</h2>
+      <p>Conférences, ateliers et démonstrations étudiantes rythment cette journée consacrée au Master CIM.</p>
+    </div></div>
+    <div class="col-md-4"><div class="info-card">
+      <h2 class="h5 section-title">Des intervenants</h2>
+      <p>Des spécialistes de la vision, de la géométrie, de l'image et du multimédia viennent partager leur expérience.</p>
+    </div></div>
+  </div>
+</section>
+<section class="container pb-5">
+  <h2 class="section-title mb-3">Quelques intervenants</h2>
+  <div class="row g-3">
+    {% for speaker in site.data.speakers limit:3 %}
+      <div class="col-md-4">
+        {% include speaker-card.html speaker=speaker %}
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="container pb-5">
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-2 mb-3">
+    <div>
+      <p class="hero-kicker mb-1">À ne pas manquer</p>
+      <h2 class="section-title mb-0">Les temps forts</h2>
+    </div>
+    <a class="link-primary fw-semibold" href="{{ '/programme.html' | relative_url }}">Voir tout le programme</a>
+  </div>
+  {% assign plenary_sessions = site.data.sessions | where: "kind", "pleniere" %}
+  <div class="row g-3">
+    {% for session in plenary_sessions %}
+      <div class="col-lg-6">
+        <article class="session-card session-card--pleniere h-100 mb-0">
+          <p class="session-time mb-2">{{ session.time }}–{{ session.end }} · {{ session.room }}</p>
+          <h3 class="h5 section-title">{{ session.title }}</h3>
+          {% for talk in session.talks %}
+            {% assign speaker = site.data.speakers | where: "id", talk.speaker | first %}
+            <p class="mb-0 small">{{ talk.title }}{% if speaker %} — {{ speaker.name }}{% endif %}</p>
+          {% endfor %}
+        </article>
+      </div>
+    {% endfor %}
+  </div>
+</section>
