@@ -1,0 +1,14 @@
+title: "CIM Days 2027 | Master CIM"
+description: "Journée scientifique du Master CIM"
+baseurl: ""
+url: ""
+markdown: kramdown
+plugins: []
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - COMPTE_RENDU_TP6.md
+  - GUIDE_CAPTURES_ET_ORAL.md
+  - SUJET_TP.md
+  - CORRIGE.md
